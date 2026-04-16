@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>VisionShield</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🔐 VisionShield</h2>
+
+        <a onclick="mostrarSecao('inicio')">🏠 Início</a>
+        <a onclick="mostrarSecao('monitoramento')">📹 Monitoramento</a>
+        <a onclick="mostrarSecao('relatorios')">📊 Relatórios</a>
+        <a onclick="mostrarSecao('login')">🔐 Login</a>
+
+        <button onclick="logout()">🚪 Sair</button>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <!-- INÍCIO -->
+        <section id="inicio" class="secao">
+            <h1>Dashboard</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Dispositivos</h3>
+                    <p id="detectados">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Suspeitos</h3>
+                    <p id="suspeitos">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Status</h3>
+                    <p class="ativo">ATIVO</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONITORAMENTO -->
+        <section id="monitoramento" class="secao" style="display:none;">
+            <h1>Monitoramento</h1>
+
+            <div class="camera">
+                <video autoplay muted loop>
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+                </video>
+
+                <button onclick="detectar()">Detectar</button>
+            </div>
+        </section>
+
+        <!-- RELATÓRIOS -->
+        <section id="relatorios" class="secao" style="display:none;">
+            <h1>Relatórios</h1>
+
+            <p>Detectados: <span id="relDetectados">0</span></p>
+            <p>Suspeitos: <span id="relSuspeitos">0</span></p>
+
+            <canvas id="grafico"></canvas>
+
+            <button onclick="limparDados()">🗑 Limpar</button>
+
+            <button onclick="gerarPDF()">📄 Gerar PDF</button>
+        </section>
+
+        <!-- LOGIN -->
+        <section id="login" class="secao" style="display:none;">
+            <h1>Login</h1>
+
+            <input id="usuario" placeholder="Usuário"><br><br>
+            <input id="senha" type="password" placeholder="Senha"><br><br>
+
+            <button onclick="login()">Entrar</button>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
